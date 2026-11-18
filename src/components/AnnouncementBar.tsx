@@ -1,10 +1,11 @@
 import { PROMO } from '@/lib/promo';
-import { HALLOWEEN } from '@/lib/seasonal';
+import { HALLOWEEN, BLACK_FRIDAY } from '@/lib/seasonal';
 import { useT } from '@/i18n';
 
 const AnnouncementBar = () => {
   const t = useT();
   const messages = [
+    ...(BLACK_FRIDAY.active ? [t.announcement.blackFriday] : []),
     ...(HALLOWEEN.active ? [t.announcement.halloween] : []),
     ...(PROMO.active ? [t.announcement.promo] : []),
     t.announcement.shipping,

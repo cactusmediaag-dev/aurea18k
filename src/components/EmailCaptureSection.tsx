@@ -4,6 +4,8 @@ import { Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { trackLead } from '@/lib/metaPixel';
 import { useT } from '@/i18n';
+import { BLACK_FRIDAY } from '@/lib/seasonal';
+import bfBand from '@/assets/bf-band.jpg';
 
 const EmailCaptureSection = () => {
   const t = useT();
@@ -40,7 +42,27 @@ const EmailCaptureSection = () => {
   };
 
   return (
-    <div className="bg-dark-green py-24 px-12 text-center max-sm:px-6">
+    <div className="relative bg-dark-green py-24 px-12 text-center max-sm:px-6 overflow-hidden">
+      {/* Seasonal backdrop: black silk and gold jewelry while Black Friday is on.
+          Focal point sits on the right (where the jewelry is), overlay keeps the
+          copy readable at every viewport width. */}
+      {BLACK_FRIDAY.active && (
+        <>
+          <img
+            src={bfBand}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-[72%_center]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: 'linear-gradient(to right, hsl(30 20% 4% / 0.82), hsl(30 20% 4% / 0.62) 55%, hsl(30 20% 4% / 0.38))' }}
+          />
+        </>
+      )}
+      <div className="relative">
       <div className="aurea-section-label">{t.email.label}</div>
       <h2 className="aurea-section-title text-cream-light">
         {t.email.title.pre} <em>{t.email.title.em}</em>
@@ -67,6 +89,7 @@ const EmailCaptureSection = () => {
         </button>
       </form>
       <p className="text-[11px] text-cream-light/35 mt-4">{t.email.noSpam}</p>
+      </div>
     </div>
   );
 };

@@ -3,6 +3,7 @@ import { HelmetProvider } from "react-helmet-async";
 import App from "./App.tsx";
 import "./index.css";
 import "./styles/halloween.css";
+import "./styles/blackfriday.css";
 
 createRoot(document.getElementById("root")!).render(
   <HelmetProvider>

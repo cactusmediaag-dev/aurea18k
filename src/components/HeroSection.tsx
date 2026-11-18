@@ -12,7 +12,13 @@ import hero3Halloween from '@/assets/hero3-halloween.webp';
 import hero1HalloweenMobile from '@/assets/hero1-halloween-mobile.jpg';
 import hero2HalloweenMobile from '@/assets/hero2-halloween-mobile.jpg';
 import hero3HalloweenMobile from '@/assets/hero3-halloween-mobile.jpg';
-import { HALLOWEEN } from '@/lib/seasonal';
+import hero1Bf from '@/assets/hero1-bf.jpg';
+import hero2Bf from '@/assets/hero2-bf.jpg';
+import hero3Bf from '@/assets/hero3-bf.jpg';
+import hero1BfMobile from '@/assets/hero1-bf-mobile.jpg';
+import hero2BfMobile from '@/assets/hero2-bf-mobile.jpg';
+import hero3BfMobile from '@/assets/hero3-bf-mobile.jpg';
+import { HALLOWEEN, BLACK_FRIDAY } from '@/lib/seasonal';
 
 type Theme = 'light' | 'dark';
 
@@ -38,7 +44,19 @@ const halloweenSlides: Slide[] = [
   { desktop: hero3Halloween, mobile: hero3HalloweenMobile, theme: 'dark' },
 ];
 
-const slides: Slide[] = HALLOWEEN.active ? halloweenSlides : baseSlides;
+// Black Friday covers: same compositions re-shot on black silk with golden
+// light; dark theme so the hero copy renders in champagne ink.
+const blackFridaySlides: Slide[] = [
+  { desktop: hero1Bf, mobile: hero1BfMobile, theme: 'dark' },
+  { desktop: hero2Bf, mobile: hero2BfMobile, theme: 'dark' },
+  { desktop: hero3Bf, mobile: hero3BfMobile, theme: 'dark' },
+];
+
+const slides: Slide[] = BLACK_FRIDAY.active
+  ? blackFridaySlides
+  : HALLOWEEN.active
+    ? halloweenSlides
+    : baseSlides;
 
 const renderTitle = (lines: TitleSegment[][]) =>
   lines.map((segments, li) => (
