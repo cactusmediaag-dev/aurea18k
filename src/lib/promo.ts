@@ -18,5 +18,7 @@ export const promoBarMessage = `${PROMO.pct}% off your first order · Code ${PRO
 // exactly what they see. Set active:false to end the sale everywhere at once.
 export const SALE = {
   active: true,
-  pct: 15,
+  // Black week 2026 (Nov 23-30): mirrored by the 30% automatic discount in
+  // the Shopify admin. Drop back to 15 (or the regular sale) when it ends.
+  pct: 30,
 } as const;

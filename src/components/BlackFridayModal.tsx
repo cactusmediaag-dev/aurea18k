@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { X, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { BLACK_FRIDAY } from '@/lib/seasonal';
@@ -188,9 +189,26 @@ const BlackFridayModal = () => {
             </div>
           )}
 
-          {/* Actions */}
+          {/* Actions: while counting down, sharing is the main CTA; once the
+              offer is live, shopping takes over and sharing turns secondary. */}
           <div className="mt-8 flex flex-col gap-3">
-            <button onClick={share} className="btn-aurea-primary flex items-center justify-center gap-2.5 w-full">
+            {!units && (
+              <Link
+                to="/collections"
+                onClick={close}
+                className="btn-aurea-primary flex items-center justify-center w-full no-underline"
+              >
+                {t.bfModal.shopNow}
+              </Link>
+            )}
+            <button
+              onClick={share}
+              className={
+                units
+                  ? 'btn-aurea-primary flex items-center justify-center gap-2.5 w-full'
+                  : 'flex items-center justify-center gap-2.5 w-full bg-transparent cursor-pointer border border-gold/40 text-gold-light font-sans text-[11px] tracking-[0.18em] uppercase py-3.5 hover:border-gold transition-colors'
+              }
+            >
               <Share2 className="w-4 h-4" strokeWidth={1.8} />
               {t.bfModal.share}
             </button>
@@ -199,7 +217,7 @@ const BlackFridayModal = () => {
               className="bg-transparent border-none cursor-pointer font-sans text-[11px] tracking-[0.15em] uppercase py-1 transition-colors"
               style={{ color: 'hsl(36 12% 62%)' }}
             >
-              {t.bfModal.dismiss}
+              {units ? t.bfModal.dismiss : t.saleModal.dismiss}
             </button>
           </div>
         </div>

@@ -16,7 +16,7 @@ export interface SectionTitle {
 
 const en = {
   announcement: {
-    blackFriday: `Black Friday is coming ✦ ${BLACK_FRIDAY.pct}% off everything — unlocks Black week only`,
+    blackFriday: `Black Friday is live ✦ ${BLACK_FRIDAY.pct}% off everything — this week only`,
     halloween: 'Trick or Treat 🎃 Halloween Sale is on — shop the glow',
     promo: `${PROMO.pct}% off your first order · Code ${PROMO.code}`,
     shipping: 'Free shipping on orders over $120',
@@ -260,13 +260,14 @@ const en = {
     label: 'Our biggest offer of the year',
     off: 'off',
     headline: 'The entire store. Everything.',
-    body: 'The vault opens during Black week only. Be here when it does — the pieces you love will not wait.',
+    body: 'The vault is open: everything in the store at 30% off, applied automatically at checkout. When Black week ends, the gold goes back to full price.',
     countdownLabel: 'Unlocks in',
     days: 'Days',
     hours: 'Hours',
     minutes: 'Min',
     seconds: 'Sec',
-    liveNow: 'Live now — shop the offer',
+    liveNow: 'Live now, this week only',
+    shopNow: `Shop ${BLACK_FRIDAY.pct}% off`,
     share: 'Share the secret',
     shareText: `Aurea Jewels Black Friday: ${BLACK_FRIDAY.pct}% off everything, Black week only.`,
     copied: 'Link copied — share it anywhere',
@@ -286,7 +287,7 @@ export type Translations = typeof en;
 
 const es: Translations = {
   announcement: {
-    blackFriday: `Se acerca el Black Friday ✦ ${BLACK_FRIDAY.pct}% de descuento en todo — solo durante la semana Black`,
+    blackFriday: `El Black Friday está activo ✦ ${BLACK_FRIDAY.pct}% de descuento en todo — solo esta semana`,
     halloween: 'Dulce o Truco 🎃 La oferta de Halloween está activa — brilla esta noche',
     promo: `${PROMO.pct}% de descuento en tu primer pedido · Código ${PROMO.code}`,
     shipping: 'Envío gratis en pedidos desde $120',
@@ -530,13 +531,14 @@ const es: Translations = {
     label: 'Nuestra mayor oferta del año',
     off: 'de descuento',
     headline: 'Toda la tienda. Todo.',
-    body: 'La bóveda se abre solo durante la semana Black. Está aquí cuando suceda — las piezas que amas no esperarán.',
+    body: 'La bóveda está abierta: toda la tienda con 30% de descuento, aplicado automáticamente al pagar. Cuando termine la semana Black, el oro vuelve a su precio completo.',
     countdownLabel: 'Se desbloquea en',
     days: 'Días',
     hours: 'Horas',
     minutes: 'Min',
     seconds: 'Seg',
-    liveNow: 'Ya está activa — compra ahora',
+    liveNow: 'Activa ahora, solo esta semana',
+    shopNow: `Comprar con ${BLACK_FRIDAY.pct}% off`,
     share: 'Comparte el secreto',
     shareText: `Black Friday de Aurea Jewels: ${BLACK_FRIDAY.pct}% de descuento en todo, solo la semana Black.`,
     copied: 'Enlace copiado — compártelo donde quieras',
