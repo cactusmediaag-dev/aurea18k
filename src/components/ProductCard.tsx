@@ -6,6 +6,7 @@ import OptimizedImage from '@/components/OptimizedImage';
 import WishlistButton from '@/components/WishlistButton';
 import { PROMO } from '@/lib/promo';
 import { getSalePricing } from '@/lib/pricing';
+import { useSaleScope } from '@/lib/saleScope';
 import { useT } from '@/i18n';
 
 const ProductCard = ({ product }: { product: ShopifyProduct }) => {
@@ -17,7 +18,8 @@ const ProductCard = ({ product }: { product: ShopifyProduct }) => {
   const image = product.node.images?.edges?.[0]?.node;
   const price = product.node.priceRange.minVariantPrice;
   const soldOut = !variant?.availableForSale;
-  const sale = getSalePricing(product);
+  const { inSale } = useSaleScope();
+  const sale = getSalePricing(product, { inSale: inSale(product.node.handle) });
 
   const handleAddToCart = async (e: React.MouseEvent) => {
     e.stopPropagation();

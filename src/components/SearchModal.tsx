@@ -6,6 +6,7 @@ import { trackSearch } from '@/lib/metaPixel';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useT } from '@/i18n';
 import { applySitewide } from '@/lib/pricing';
+import { useSaleScope } from '@/lib/saleScope';
 import { SALE } from '@/lib/promo';
 
 interface SearchResult {
@@ -132,6 +133,7 @@ const SearchModal = ({ open, onClose }: SearchModalProps) => {
 
   const displayItems = query.trim() ? results : [];
   const showBestsellers = !query.trim() && !loading && bestsellers.length > 0;
+  const { inSale } = useSaleScope();
 
   const ProductRow = ({ item, index }: { item: SearchResult; index: number }) => (
     <motion.div
@@ -155,7 +157,7 @@ const SearchModal = ({ open, onClose }: SearchModalProps) => {
         </div>
         <div className="flex-1 min-w-0">
           <div className="text-sm text-warm-black font-light truncate group-hover:text-gold transition-colors">{item.title}</div>
-          <div className="text-xs text-gold font-medium mt-0.5">{SALE.active && <span className="line-through text-warm-gray/60 mr-1.5">${item.price}</span>}${applySitewide(parseFloat(item.price)).toFixed(2)}</div>
+          <div className="text-xs text-gold font-medium mt-0.5">{SALE.active && inSale(item.handle) && <span className="line-through text-warm-gray/60 mr-1.5">${item.price}</span>}${applySitewide(parseFloat(item.price), { inSale: inSale(item.handle) }).toFixed(2)}</div>
         </div>
       </Link>
     </motion.div>

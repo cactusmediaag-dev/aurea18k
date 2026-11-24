@@ -16,13 +16,17 @@ interface VariantLike {
 interface PricingOptions {
   // Override for tests; defaults to the active sitewide SALE percentage.
   sitewidePct?: number;
+  // Whether the product is inside SALE's collection scope (see useSaleScope).
+  // Defaults to true: a sale without collectionHandle covers the whole store.
+  inSale?: boolean;
 }
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
-// Applies the sitewide sale to a base amount (used for cart line display too).
+// Applies the active sale to a base amount (used for cart line display too).
 export function applySitewide(amount: number, opts?: PricingOptions): number {
-  const pct = opts?.sitewidePct ?? (SALE.active ? SALE.pct : 0);
+  const scoped = opts?.inSale ?? true;
+  const pct = scoped ? (opts?.sitewidePct ?? (SALE.active ? SALE.pct : 0)) : 0;
   return pct > 0 ? round2(amount * (1 - pct / 100)) : round2(amount);
 }
 

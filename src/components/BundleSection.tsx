@@ -6,6 +6,7 @@ import { ShopifyProduct } from '@/stores/cartStore';
 import OptimizedImage from '@/components/OptimizedImage';
 import WishlistButton from '@/components/WishlistButton';
 import { getSalePricing } from '@/lib/pricing';
+import { useSaleScope } from '@/lib/saleScope';
 import { useT } from '@/i18n';
 
 const tiers = [
@@ -18,7 +19,8 @@ const BundleProductCard = ({ product }: { product: ShopifyProduct }) => {
   const navigate = useNavigate();
   const image = product.node.images?.edges?.[0]?.node;
   const price = product.node.priceRange.minVariantPrice;
-  const sale = getSalePricing(product);
+  const { inSale } = useSaleScope();
+  const sale = getSalePricing(product, { inSale: inSale(product.node.handle) });
 
   return (
     <div

@@ -4,6 +4,7 @@ import { useCartStore } from '@/stores/cartStore';
 import { useState } from 'react';
 import OptimizedImage from '@/components/OptimizedImage';
 import { getSalePricing } from '@/lib/pricing';
+import { useSaleScope } from '@/lib/saleScope';
 
 interface SuggestionCardProps {
   product: ShopifyProduct;
@@ -16,7 +17,8 @@ const SuggestionCard = ({ product, onAdded, variant = 'compact' }: SuggestionCar
   const [adding, setAdding] = useState(false);
   const variantNode = product.node.variants.edges[0]?.node;
   const image = product.node.images.edges[0]?.node;
-  const sale = getSalePricing(product);
+  const { inSale } = useSaleScope();
+  const sale = getSalePricing(product, { inSale: inSale(product.node.handle) });
 
   const handleAdd = async () => {
     if (!variantNode || adding) return;

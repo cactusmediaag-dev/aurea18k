@@ -11,6 +11,7 @@ import OptimizedImage from '@/components/OptimizedImage';
 import WishlistButton from '@/components/WishlistButton';
 import { PROMO } from '@/lib/promo';
 import { getSalePricing } from '@/lib/pricing';
+import { useSaleScope } from '@/lib/saleScope';
 import { useT } from '@/i18n';
 import bannerWomens from '@/assets/banner-womens.jpg';
 import bannerMens from '@/assets/banner-mens.jpg';
@@ -145,6 +146,7 @@ const Collection = () => {
 
   const query = getCollectionQuery(handle);
   const t = useT();
+  const { inSale } = useSaleScope();
   const banner = getCollectionBanner(handle);
 
   const {
@@ -268,7 +270,7 @@ const Collection = () => {
               {products.map((product) => {
                 const image = product.node.images.edges[0]?.node;
                 const variant = product.node.variants.edges[0]?.node;
-                const sale = getSalePricing(product);
+                const sale = getSalePricing(product, { inSale: inSale(product.node.handle) });
 
                 return (
                   <div key={product.node.id} className="group">

@@ -12,6 +12,7 @@ import { Loader2, ArrowLeft, Tag } from 'lucide-react';
 import { PROMO } from '@/lib/promo';
 import { useT } from '@/i18n';
 import { getVariantSalePricing } from '@/lib/pricing';
+import { useSaleScope } from '@/lib/saleScope';
 import PageLayout from '@/components/PageLayout';
 import Seo, { breadcrumbLd, SITE_URL } from '@/components/Seo';
 import OptimizedImage from '@/components/OptimizedImage';
@@ -45,6 +46,7 @@ const PRODUCT_BY_HANDLE_QUERY = `
 
 const ProductDetail = () => {
   const t = useT();
+  const { inSale } = useSaleScope();
   const { handle } = useParams<{ handle: string }>();
   const navigate = useNavigate();
   const addItem = useCartStore(state => state.addItem);
@@ -190,7 +192,7 @@ const ProductDetail = () => {
             <div className="aurea-section-label">Aurea Jewels</div>
             <h1 className="font-serif text-4xl font-light text-dark-green mb-4">{product.node.title}</h1>
             {(() => {
-              const sale = getVariantSalePricing(variant, product.node.priceRange.minVariantPrice.amount);
+              const sale = getVariantSalePricing(variant, product.node.priceRange.minVariantPrice.amount, { inSale: inSale(product.node.handle) });
               return (
                 <div className="flex items-baseline gap-3 mb-6">
                   {sale.onSale && (

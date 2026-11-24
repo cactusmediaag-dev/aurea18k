@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { X, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { BLACK_FRIDAY } from '@/lib/seasonal';
+import { salePath } from '@/lib/promo';
 import { useT } from '@/i18n';
 
 const STORAGE_KEY = 'aurea-bf-modal-seen';
@@ -194,7 +195,7 @@ const BlackFridayModal = () => {
           <div className="mt-8 flex flex-col gap-3">
             {!units && (
               <Link
-                to="/collections"
+                to={salePath}
                 onClick={close}
                 className="btn-aurea-primary flex items-center justify-center w-full no-underline"
               >
