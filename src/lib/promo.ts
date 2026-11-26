@@ -21,13 +21,23 @@ export const SALE = {
   // Black week 2026 (Nov 23-30): mirrored by the 30% automatic discount in
   // the Shopify admin. Drop back to 15 (or the regular sale) when it ends.
   pct: 30,
-  // Shopify collection the automatic discount is restricted to — must match
-  // "Applies to" on the discount in the admin. null = the whole store.
-  // 'earring-copia' is the handle of the collection titled "Necklaces".
-  collectionHandle: 'earring-copia' as string | null,
+  // Shopify collections the automatic discount is restricted to — must match
+  // "Applies to" on the BLACK AUREA discount in the admin. null = the whole
+  // store. Currently all 9 collections, which together cover the catalog.
+  collectionHandles: [
+    'frontpage',
+    'mens',
+    'womans',
+    'childrens-line',
+    'rings',
+    'earring',
+    'earring-copia', // admin title: Necklaces
+    'necklaces-copia', // admin title: Bracelets
+    'pendants',
+  ] as readonly string[] | null,
 } as const;
 
 // Route on this site that lists the discounted pieces.
-export const salePath = SALE.collectionHandle
-  ? `/collections/${SALE.collectionHandle}`
+export const salePath = SALE.collectionHandles && SALE.collectionHandles.length === 1
+  ? `/collections/${SALE.collectionHandles[0]}`
   : '/collections';

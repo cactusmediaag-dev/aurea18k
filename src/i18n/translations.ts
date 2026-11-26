@@ -16,7 +16,7 @@ export interface SectionTitle {
 
 const en = {
   announcement: {
-    blackFriday: `Black Friday is live ✦ ${BLACK_FRIDAY.pct}% off all necklaces — this week only`,
+    blackFriday: `Black Friday is live ✦ ${BLACK_FRIDAY.pct}% off everything — this week only`,
     halloween: 'Trick or Treat 🎃 Halloween Sale is on — shop the glow',
     promo: `${PROMO.pct}% off your first order · Code ${PROMO.code}`,
     shipping: 'Free shipping on orders over $120',
@@ -237,7 +237,7 @@ const en = {
     suggestComplete: 'Complete your set',
     suggestAlmost: "You're almost there",
     suggestFinish: 'Finish your order',
-    saleApplied: `${SALE.pct}% off necklaces — applied automatically at checkout`,
+    saleApplied: `${SALE.pct}% sitewide discount — applied automatically at checkout`,
   },
   precheckout: {
     title: 'Wait! Complete your set 🎁',
@@ -259,8 +259,8 @@ const en = {
   bfModal: {
     label: 'Our biggest offer of the year',
     off: 'off',
-    headline: 'Every necklace in the store.',
-    body: 'The vault is open: every necklace at 30% off, applied automatically at checkout. When Black week ends, the gold goes back to full price.',
+    headline: 'The entire store. Everything.',
+    body: 'The vault is open: everything in the store at 30% off, applied automatically at checkout. When Black week ends, the gold goes back to full price.',
     countdownLabel: 'Unlocks in',
     days: 'Days',
     hours: 'Hours',
@@ -269,7 +269,7 @@ const en = {
     liveNow: 'Live now, this week only',
     shopNow: `Shop ${BLACK_FRIDAY.pct}% off`,
     share: 'Share the secret',
-    shareText: `Aurea Jewels Black Friday: ${BLACK_FRIDAY.pct}% off all necklaces, Black week only.`,
+    shareText: `Aurea Jewels Black Friday: ${BLACK_FRIDAY.pct}% off everything, Black week only.`,
     copied: 'Link copied — share it anywhere',
     dismiss: "I'll wait for it",
   },
@@ -287,7 +287,7 @@ export type Translations = typeof en;
 
 const es: Translations = {
   announcement: {
-    blackFriday: `El Black Friday está activo ✦ ${BLACK_FRIDAY.pct}% de descuento en todos los collares — solo esta semana`,
+    blackFriday: `El Black Friday está activo ✦ ${BLACK_FRIDAY.pct}% de descuento en todo — solo esta semana`,
     halloween: 'Dulce o Truco 🎃 La oferta de Halloween está activa — brilla esta noche',
     promo: `${PROMO.pct}% de descuento en tu primer pedido · Código ${PROMO.code}`,
     shipping: 'Envío gratis en pedidos desde $120',
@@ -508,7 +508,7 @@ const es: Translations = {
     suggestComplete: 'Completa tu set',
     suggestAlmost: 'Ya casi lo tienes',
     suggestFinish: 'Termina tu pedido',
-    saleApplied: `${SALE.pct}% de descuento en collares — aplicado automáticamente al pagar`,
+    saleApplied: `${SALE.pct}% de descuento en toda la tienda — aplicado automáticamente al pagar`,
   },
   precheckout: {
     title: '¡Espera! Completa tu set 🎁',
@@ -530,8 +530,8 @@ const es: Translations = {
   bfModal: {
     label: 'Nuestra mayor oferta del año',
     off: 'de descuento',
-    headline: 'Cada collar de la tienda.',
-    body: 'La bóveda está abierta: todos los collares con 30% de descuento, aplicado automáticamente al pagar. Cuando termine la semana Black, el oro vuelve a su precio completo.',
+    headline: 'Toda la tienda. Todo.',
+    body: 'La bóveda está abierta: toda la tienda con 30% de descuento, aplicado automáticamente al pagar. Cuando termine la semana Black, el oro vuelve a su precio completo.',
     countdownLabel: 'Se desbloquea en',
     days: 'Días',
     hours: 'Horas',
@@ -540,7 +540,7 @@ const es: Translations = {
     liveNow: 'Activa ahora, solo esta semana',
     shopNow: `Comprar con ${BLACK_FRIDAY.pct}% off`,
     share: 'Comparte el secreto',
-    shareText: `Black Friday de Aurea Jewels: ${BLACK_FRIDAY.pct}% de descuento en todos los collares, solo la semana Black.`,
+    shareText: `Black Friday de Aurea Jewels: ${BLACK_FRIDAY.pct}% de descuento en todo, solo la semana Black.`,
     copied: 'Enlace copiado — compártelo donde quieras',
     dismiss: 'Esperaré la fecha',
   },
