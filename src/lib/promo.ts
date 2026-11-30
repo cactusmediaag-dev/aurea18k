@@ -18,23 +18,12 @@ export const promoBarMessage = `${PROMO.pct}% off your first order · Code ${PRO
 // exactly what they see. Set active:false to end the sale everywhere at once.
 export const SALE = {
   active: true,
-  // Black week 2026 (Nov 23-30): mirrored by the 30% automatic discount in
-  // the Shopify admin. Drop back to 15 (or the regular sale) when it ends.
-  pct: 30,
+  // Regular sitewide sale: mirrored by a 15% AUTOMATIC discount in the
+  // Shopify admin (Black week 2026 ran at 30% from Nov 23 to Nov 30).
+  pct: 15,
   // Shopify collections the automatic discount is restricted to — must match
-  // "Applies to" on the BLACK AUREA discount in the admin. null = the whole
-  // store. Currently all 9 collections, which together cover the catalog.
-  collectionHandles: [
-    'frontpage',
-    'mens',
-    'womans',
-    'childrens-line',
-    'rings',
-    'earring',
-    'earring-copia', // admin title: Necklaces
-    'necklaces-copia', // admin title: Bracelets
-    'pendants',
-  ] as readonly string[] | null,
+  // "Applies to" on the discount in the admin. null = the whole store.
+  collectionHandles: null as readonly string[] | null,
 } as const;
 
 // Route on this site that lists the discounted pieces.

@@ -13,7 +13,7 @@ export const HALLOWEEN = {
 // nothing here changes charged prices. Set active:false to restore the
 // original theme exactly.
 export const BLACK_FRIDAY = {
-  active: true,
+  active: false,
   pct: 30,
   // Black week 2026 starts Monday Nov 23; the modal counts down to this.
   unlockAt: '2026-11-23T00:00:00',
